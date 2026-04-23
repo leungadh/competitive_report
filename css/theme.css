@@ -1,0 +1,61 @@
+/* theme.css — design tokens as CSS custom properties */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Background layers */
+  --color-bg:         #0D1B2A;
+  --color-surface:    #162236;
+  --color-surface-2:  #1E2F47;
+  --color-border:     #2A3F5C;
+
+  /* Brand accents */
+  --color-accent:     #FF6B00;
+  --color-accent-dim: rgba(255, 107, 0, 0.15);
+  --color-gold:       #F5A623;
+
+  /* Text */
+  --color-text:       #E8EDF2;
+  --color-text-muted: #8A9BB0;
+  --color-text-dim:   #5A6E84;
+
+  /* Semantic */
+  --color-success:    #22C55E;
+  --color-danger:     #EF4444;
+  --color-warning:    #F59E0B;
+
+  /* Vendor palette (index-matched to vendor order) */
+  --color-v0: #FF6B00;   /* SRX4700  — Juniper orange */
+  --color-v1: #049FD9;   /* Cisco    — Cisco blue     */
+  --color-v2: #EE3124;   /* Fortinet — Fortinet red   */
+  --color-v3: #FA582D;   /* PAN      — PAN orange-red */
+
+  /* Shadows */
+  --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg:    0 8px 40px rgba(0, 0, 0, 0.6);
+
+  /* Shape */
+  --radius-sm:    6px;
+  --radius-card:  12px;
+  --radius-lg:    18px;
+
+  /* Typography */
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing scale */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout */
+  --max-width:        1400px;
+  --content-padding:  clamp(16px, 4vw, 48px);
+}

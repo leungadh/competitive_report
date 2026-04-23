@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Competitive analysis: HPE Juniper SRX4700 vs Cisco Firepower 4100, Fortinet FortiGate 600F, Palo Alto PA-3400">
+  <title>SRX4700 Competitive Analysis — HPE Juniper Networks</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-label">Competitive Analysis</span>
+        <h1 class="brand-title">Juniper SRX4700</h1>
+        <p class="brand-subtitle">Midrange NGFW Competitive Benchmark — HPE / Juniper Networks</p>
+      </div>
+      <div class="header-vendors" aria-label="Products compared">
+        <div class="vendor-pill hero">
+          <div class="vendor-dot" style="background:#FF6B00"></div>
+          Juniper SRX4700
+        </div>
+        <div class="vendor-pill">
+          <div class="vendor-dot" style="background:#049FD9"></div>
+          Cisco Firepower 4100
+        </div>
+        <div class="vendor-pill">
+          <div class="vendor-dot" style="background:#EE3124"></div>
+          FortiGate 600F
+        </div>
+        <div class="vendor-pill">
+          <div class="vendor-dot" style="background:#FA582D"></div>
+          Palo Alto PA-3400
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       TAB NAVIGATION
+       ===================================================== -->
+  <div class="tab-nav-wrapper">
+    <nav class="tab-nav" role="tablist" aria-label="Comparison categories">
+      <button role="tab" class="tab-btn" data-tab="performance"
+              aria-controls="panel-performance" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">⚡</span>
+        Performance
+      </button>
+      <button role="tab" class="tab-btn" data-tab="security"
+              aria-controls="panel-security" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">🛡️</span>
+        Security
+      </button>
+      <button role="tab" class="tab-btn" data-tab="management"
+              aria-controls="panel-management" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">⚙️</span>
+        Management
+      </button>
+      <button role="tab" class="tab-btn" data-tab="pricing"
+              aria-controls="panel-pricing" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">💰</span>
+        Pricing &amp; TCO
+      </button>
+      <button role="tab" class="tab-btn" data-tab="summary"
+              aria-controls="panel-summary" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">📊</span>
+        Summary
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================
+       MAIN CONTENT
+       ===================================================== -->
+  <main>
+
+    <!-- ---- PERFORMANCE TAB ---- -->
+    <section id="panel-performance" role="tabpanel" data-panel="performance"
+             aria-labelledby="tab-performance" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Performance Specifications</h2>
+        <p class="section-desc">
+          Throughput figures from vendor datasheets. SRX4700 figures reflect aggregate system capacity
+          (IMIX traffic). Competitor IPS/UTM figures measured under full inspection load.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title">Firewall Throughput (Gbps)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-fw-throughput" role="img" aria-label="Firewall throughput comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">IPsec VPN Throughput (Gbps)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-ipsec-throughput" role="img" aria-label="IPsec VPN throughput comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">IPS / Threat Prevention Throughput (Gbps)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-ips-throughput" role="img" aria-label="IPS throughput comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Sessions (M) &amp; New Connections/sec (K)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-sessions" role="img" aria-label="Sessions and connections comparison"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="perf-notes mt-6">
+        <div class="perf-notes-title">Methodology Notes</div>
+        <div class="perf-notes-list">
+          <div class="perf-note-item">SRX4700: 1,920 Gbps aggregate (IMIX); 2×100GbE + 6×40GbE + 16×10GbE interfaces</div>
+          <div class="perf-note-item">Cisco FPR4140: FTD software throughput; degrades significantly under full UTM inspection</div>
+          <div class="perf-note-item">FortiGate 600F: 239 Gbps reflects NP7 ASIC firewall throughput; IPS throughput is 17 Gbps under full UTM load</div>
+          <div class="perf-note-item">PA-3460: App-ID + User-ID enabled; single-pass parallel processing architecture</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- SECURITY TAB ---- -->
+    <section id="panel-security" role="tabpanel" data-panel="security"
+             aria-labelledby="tab-security" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Security Feature Comparison</h2>
+        <p class="section-desc">
+          All four platforms support the full NGFW feature set. Key differentiators lie in whether features
+          are natively integrated or require separate products and additional licensing.
+          Hover over any checkmark for details.
+        </p>
+      </div>
+
+      <!-- Rendered by tables.js -->
+      <div id="security-matrix"></div>
+    </section>
+
+    <!-- ---- MANAGEMENT TAB ---- -->
+    <section id="panel-management" role="tabpanel" data-panel="management"
+             aria-labelledby="tab-management" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Management &amp; Operations</h2>
+        <p class="section-desc">
+          Centralized management capability, automation support, SD-WAN integration,
+          zero-touch provisioning, and licensing model — key factors in operational cost and agility.
+        </p>
+      </div>
+
+      <!-- Rendered by tables.js -->
+      <div id="management-cards"></div>
+    </section>
+
+    <!-- ---- PRICING TAB ---- -->
+    <section id="panel-pricing" role="tabpanel" data-panel="pricing"
+             aria-labelledby="tab-pricing" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Pricing &amp; Total Cost of Ownership</h2>
+        <p class="section-desc">
+          List price estimates based on public pricing and reseller data. 3-year TCO should account
+          for hardware, subscriptions, management platform licensing, and support contracts.
+        </p>
+      </div>
+
+      <!-- Rendered by tables.js -->
+      <div id="pricing-cards"></div>
+    </section>
+
+    <!-- ---- SUMMARY TAB ---- -->
+    <section id="panel-summary" role="tabpanel" data-panel="summary"
+             aria-labelledby="tab-summary" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Competitive Summary</h2>
+        <p class="section-desc">
+          Normalized scores across four dimensions: Performance (30%), Security (35%),
+          Management (20%), Value (15%). SRX4700 composite score reflects terabit-scale
+          throughput, integrated cloud management, and competitive TCO.
+        </p>
+      </div>
+
+      <div class="summary-layout">
+        <!-- Radar chart -->
+        <div class="radar-card">
+          <div class="radar-title">Multi-Dimensional Competitive Score</div>
+          <div class="radar-wrapper">
+            <canvas id="chart-radar" role="img" aria-label="Radar chart showing competitive scores across 4 dimensions"></canvas>
+          </div>
+          <!-- Composite score strip — rendered by tables.js -->
+          <div class="score-strip" id="score-strip"></div>
+        </div>
+
+        <!-- Win themes -->
+        <div class="win-themes-section">
+          <div class="win-themes-title">SRX4700 Win Themes</div>
+          <!-- Rendered by tables.js -->
+          <div id="win-themes"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-disclaimer" id="footer-disclaimer">
+        <!-- Populated by main.js from meta.disclaimer -->
+      </p>
+      <p class="footer-meta">
+        Data as of <span id="footer-date"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT (load order matters)
+       To serve via HTTP: python3 -m http.server 8080
+       Then open: http://localhost:8080
+       ===================================================== -->
+  <script src="js/data.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/tables.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
