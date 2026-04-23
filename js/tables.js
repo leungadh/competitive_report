@@ -7,7 +7,7 @@
 
 const TablesModule = (() => {
 
-  const FEATURE_LABELS = {
+  const DEFAULT_FEATURE_LABELS = {
     ips_ids:            'IPS / IDS',
     urlFiltering:       'URL Filtering',
     sslInspection:      'SSL / TLS Inspection',
@@ -20,11 +20,12 @@ const TablesModule = (() => {
   const VENDOR_COLORS = ['#FF6B00', '#049FD9', '#EE3124', '#FA582D'];
 
   // ---- Feature Matrix ----
-  function buildFeatureMatrix(containerId, vendors) {
+  function buildFeatureMatrix(containerId, vendors, featureLabels) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    const featureKeys = Object.keys(FEATURE_LABELS);
+    const labels = featureLabels || DEFAULT_FEATURE_LABELS;
+    const featureKeys = Object.keys(labels);
 
     let html = `
       <div class="table-scroll">
@@ -49,7 +50,7 @@ const TablesModule = (() => {
           <tbody>
             ${featureKeys.map(key => `
               <tr>
-                <td>${FEATURE_LABELS[key]}</td>
+                <td>${labels[key]}</td>
                 ${vendors.map((v, i) => {
                   const feat = v.security[key];
                   const isHero = v.hero;
@@ -221,8 +222,8 @@ const TablesModule = (() => {
   }
 
   // ---- Public init ----
-  function init(vendors, winThemes) {
-    buildFeatureMatrix('security-matrix', vendors);
+  function init(vendors, winThemes, featureLabels) {
+    buildFeatureMatrix('security-matrix', vendors, featureLabels);
     buildManagementCards('management-cards', vendors);
     buildPricingCards('pricing-cards', vendors);
     buildWinThemes('win-themes', winThemes);

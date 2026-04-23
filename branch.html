@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Branch firewall competitive analysis: HPE Juniper SRX400 vs Cisco Firepower 1140, Fortinet FortiGate 100F, Palo Alto PA-445">
+  <title>SRX400 Branch Competitive Analysis — HPE Juniper Networks</title>
+
+  <!-- CSS (shared with midrange dashboard) -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-label">Branch Firewall — Competitive Analysis</span>
+        <h1 class="brand-title">Juniper SRX400 Series</h1>
+        <p class="brand-subtitle">CPE / Branch NGFW Competitive Benchmark — HPE / Juniper Networks</p>
+      </div>
+      <div class="header-vendors" aria-label="Products compared">
+        <div class="vendor-pill hero">
+          <div class="vendor-dot" style="background:#FF6B00"></div>
+          Juniper SRX400
+        </div>
+        <div class="vendor-pill">
+          <div class="vendor-dot" style="background:#049FD9"></div>
+          Cisco Firepower 1140
+        </div>
+        <div class="vendor-pill">
+          <div class="vendor-dot" style="background:#EE3124"></div>
+          FortiGate 100F
+        </div>
+        <div class="vendor-pill">
+          <div class="vendor-dot" style="background:#FA582D"></div>
+          Palo Alto PA-445
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation between dashboards -->
+    <div style="max-width:var(--max-width);margin:var(--space-4) auto 0;display:flex;gap:var(--space-3);flex-wrap:wrap;">
+      <a href="index.html"
+         style="font-size:12px;color:var(--color-text-muted);padding:4px 12px;border:1px solid var(--color-border);border-radius:20px;transition:color .15s,border-color .15s;"
+         onmouseover="this.style.color='var(--color-accent)';this.style.borderColor='var(--color-accent)'"
+         onmouseout="this.style.color='var(--color-text-muted)';this.style.borderColor='var(--color-border)'">
+        ← Midrange: SRX4700
+      </a>
+      <span style="font-size:12px;color:var(--color-accent);padding:4px 12px;border:1px solid var(--color-accent);border-radius:20px;background:rgba(255,107,0,0.08);">
+        Branch: SRX400
+      </span>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       TAB NAVIGATION
+       ===================================================== -->
+  <div class="tab-nav-wrapper">
+    <nav class="tab-nav" role="tablist" aria-label="Comparison categories">
+      <button role="tab" class="tab-btn" data-tab="performance"
+              aria-controls="panel-performance" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">⚡</span>
+        Performance
+      </button>
+      <button role="tab" class="tab-btn" data-tab="security"
+              aria-controls="panel-security" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">🛡️</span>
+        Features
+      </button>
+      <button role="tab" class="tab-btn" data-tab="management"
+              aria-controls="panel-management" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">⚙️</span>
+        Management
+      </button>
+      <button role="tab" class="tab-btn" data-tab="pricing"
+              aria-controls="panel-pricing" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">💰</span>
+        Pricing &amp; TCO
+      </button>
+      <button role="tab" class="tab-btn" data-tab="summary"
+              aria-controls="panel-summary" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">📊</span>
+        Summary
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================
+       MAIN CONTENT
+       ===================================================== -->
+  <main>
+
+    <!-- ---- PERFORMANCE TAB ---- -->
+    <section id="panel-performance" role="tabpanel" data-panel="performance"
+             aria-labelledby="tab-performance" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Performance Specifications</h2>
+        <p class="section-desc">
+          Throughput figures from vendor datasheets. SRX400 figures from HPE Juniper benefit summary.
+          FortiGate 100F headline FW figure (20 Gbps) is ASIC-only — real-world NGFW throughput is ~1 Gbps.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title">Firewall Throughput (Gbps)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-fw-throughput" role="img" aria-label="Firewall throughput comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">IPsec VPN Throughput (Gbps)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-ipsec-throughput" role="img" aria-label="IPsec VPN throughput comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">IPS / Threat Prevention Throughput (Gbps)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-ips-throughput" role="img" aria-label="IPS throughput comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Sessions (M) &amp; New Connections/sec (K)</div>
+          <div class="chart-wrapper">
+            <canvas id="chart-sessions" role="img" aria-label="Sessions and connections comparison"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="perf-notes mt-6">
+        <div class="perf-notes-title">Methodology Notes</div>
+        <div class="perf-notes-list">
+          <div class="perf-note-item">SRX400: NGFW (AppSec+IPS) 400 Mbps; 1518B FW 5.6 Gbps; IPsec IMIX (AES256-GCM) 1.0 Gbps. SRX440 variant improves to 625 Mbps NGFW / 1.5 Gbps IPsec.</div>
+          <div class="perf-note-item">Cisco FPR1140: FTD software-based; all figures degrade under full UTM inspection load</div>
+          <div class="perf-note-item">FortiGate 100F: 20 Gbps reflects NP7 ASIC FW only; IPS 1.6 Gbps and NGFW ~1 Gbps are operative real-world figures</div>
+          <div class="perf-note-item">PA-445: Threat Prevention throughput 2.0 Gbps; App-ID + User-ID enabled for all figures</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- SECURITY / FEATURES TAB ---- -->
+    <section id="panel-security" role="tabpanel" data-panel="security"
+             aria-labelledby="tab-security" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Security &amp; Branch Features</h2>
+        <p class="section-desc">
+          SRX400 uniquely integrates 5G cellular, PoE+, and MACsec on all ports — eliminating the need
+          for separate branch devices. Hover over any checkmark for details.
+        </p>
+      </div>
+
+      <!-- Rendered by tables.js -->
+      <div id="security-matrix"></div>
+    </section>
+
+    <!-- ---- MANAGEMENT TAB ---- -->
+    <section id="panel-management" role="tabpanel" data-panel="management"
+             aria-labelledby="tab-management" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Management &amp; Operations</h2>
+        <p class="section-desc">
+          Centralized management, automation support, SD-WAN integration,
+          zero-touch provisioning, and licensing model for branch deployments at scale.
+        </p>
+      </div>
+
+      <!-- Rendered by tables.js -->
+      <div id="management-cards"></div>
+    </section>
+
+    <!-- ---- PRICING TAB ---- -->
+    <section id="panel-pricing" role="tabpanel" data-panel="pricing"
+             aria-labelledby="tab-pricing" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Pricing &amp; Total Cost of Ownership</h2>
+        <p class="section-desc">
+          Hardware list price estimates. For branch deployments, factor in whether 5G, PoE+, and
+          MACsec require separate devices — this significantly increases competitor BoM and TCO.
+        </p>
+      </div>
+
+      <!-- Rendered by tables.js -->
+      <div id="pricing-cards"></div>
+    </section>
+
+    <!-- ---- SUMMARY TAB ---- -->
+    <section id="panel-summary" role="tabpanel" data-panel="summary"
+             aria-labelledby="tab-summary" hidden>
+      <div class="section-header">
+        <h2 class="section-title">Competitive Summary</h2>
+        <p class="section-desc">
+          Normalized scores across four dimensions: Performance (30%), Security &amp; Features (35%),
+          Management (20%), Value (15%). SRX400 scores account for integrated 5G, PoE+, MACsec,
+          and fanless design that competitors require additional devices to match.
+        </p>
+      </div>
+
+      <div class="summary-layout">
+        <!-- Radar chart -->
+        <div class="radar-card">
+          <div class="radar-title">Multi-Dimensional Competitive Score</div>
+          <div class="radar-wrapper">
+            <canvas id="chart-radar" role="img" aria-label="Radar chart showing competitive scores across 4 dimensions"></canvas>
+          </div>
+          <!-- Composite score strip — rendered by tables.js -->
+          <div class="score-strip" id="score-strip"></div>
+        </div>
+
+        <!-- Win themes -->
+        <div class="win-themes-section">
+          <div class="win-themes-title">SRX400 Win Themes</div>
+          <!-- Rendered by tables.js -->
+          <div id="win-themes"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-disclaimer" id="footer-disclaimer"></p>
+      <p class="footer-meta">
+        Data as of <span id="footer-date"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT
+       Uses branch-specific data and main files;
+       shared tabs.js, charts.js, tables.js from midrange.
+       ===================================================== -->
+  <script src="js/data-branch.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/tables.js"></script>
+  <script src="js/main-branch.js"></script>
+
+</body>
+</html>
